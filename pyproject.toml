@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-box-carrying-bench"
+version = "1.0.0"
+description = "Zero-dependency 7-state humanoid box-carrying FSM scaffold, workspace/payload safety validator, and offline simulation replay evaluator."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
+
+[project.scripts]
+box-carry-bench = "box_carrying_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

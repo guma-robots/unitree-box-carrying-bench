@@ -1,0 +1,47 @@
+{
+  "schema": "guma_box_carrying_replay/1.0",
+  "run_id": "synthetic_g1_box_carry_sim_01",
+  "task_config": {
+    "robot_profile": "g1_29dof",
+    "box_mass_kg": 2.2,
+    "box_width_m": 0.3,
+    "grasp_target_xyz_m": [
+      0.36,
+      0.0,
+      0.78
+    ],
+    "peak_joint_torque_ratio": 0.76
+  },
+  "steps": [
+    {
+      "t_s": 0.0,
+      "state": "approach",
+      "torso_grav_z": -0.97
+    },
+    {
+      "t_s": 1.2,
+      "state": "align",
+      "torso_grav_z": -0.96
+    },
+    {
+      "t_s": 2.4,
+      "state": "grasp",
+      "torso_grav_z": -0.94
+    },
+    {
+      "t_s": 3.8,
+      "state": "lift",
+      "torso_grav_z": -0.91
+    },
+    {
+      "t_s": 6.5,
+      "state": "carry",
+      "torso_grav_z": -0.92
+    },
+    {
+      "t_s": 8.4,
+      "state": "place",
+      "torso_grav_z": -0.95
+    }
+  ]
+}

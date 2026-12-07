@@ -1,0 +1,11 @@
+{
+  "robot_profile": "g1_29dof",
+  "box_mass_kg": 2.2,
+  "box_width_m": 0.3,
+  "grasp_target_xyz_m": [
+    0.36,
+    0.0,
+    0.78
+  ],
+  "peak_joint_torque_ratio": 0.76
+}
