@@ -31,7 +31,27 @@ def evaluate_replay_log(doc: Any) -> Dict[str, Any]:
     if not isinstance(run_id, str) or not run_id.strip():
         errors.append("Missing or empty string 'run_id'")
 
-    env_rep = validate_box_task_envelope(doc.get("task_config"))
+    max_tilt_grav_z = -0.50
+    soft_limit_ratio = 0.90
+    policy = doc.get("policy")
+    if policy is not None:
+        if not isinstance(policy, dict):
+            errors.append("Optional 'policy' must be a JSON object")
+        else:
+            if "max_tilt_grav_z" in policy:
+                v = policy["max_tilt_grav_z"]
+                if not _is_finite_real(v) or float(v) < -1.0 or float(v) >= -0.2:
+                    errors.append(f"policy.max_tilt_grav_z must be finite in [-1.0, -0.2), got {v!r}")
+                else:
+                    max_tilt_grav_z = float(v)
+            if "soft_limit_ratio" in policy:
+                v = policy["soft_limit_ratio"]
+                if not _is_finite_real(v) or float(v) < 0.50 or float(v) > 1.0:
+                    errors.append(f"policy.soft_limit_ratio must be finite in [0.50, 1.0], got {v!r}")
+                else:
+                    soft_limit_ratio = float(v)
+
+    env_rep = validate_box_task_envelope(doc.get("task_config"), soft_limit_ratio=soft_limit_ratio)
     if not env_rep["passed"]:
         errors.extend([f"task_config: {e}" for e in env_rep["errors"]])
 
@@ -40,7 +60,7 @@ def evaluate_replay_log(doc: Any) -> Dict[str, Any]:
         errors.append("'steps' must be a non-empty list")
         return {"schema": "guma_box_replay_eval/1.0.0", "run_id": run_id, "passed": False, "errors": errors, "summary": {}}
 
-    fsm = BoxCarryFSM()
+    fsm = BoxCarryFSM(max_tilt_grav_z=max_tilt_grav_z)
     prev_t: float | None = None
     visited: List[str] = []
     aborted = False

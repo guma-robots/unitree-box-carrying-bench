@@ -1,54 +1,97 @@
-> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
+> **⭐ Part of the [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — open-source robotics utilities for Unitree G1, H2-X, Go2, and B2.
 
 <div align="center">
   <h1>Unitree Box-Carrying Bench</h1>
-  <p><strong>7-state humanoid loco-manipulation workflow, workspace &amp; payload checks, and replay benchmark for Unitree G1 and H2-X.</strong></p>
+  <p><strong>Zero-dependency 50 Hz humanoid box-carrying physics simulator, 7-state FSM, Monte-Carlo benchmarker, MuJoCo MJCF exporter, and local HTML5 Canvas Studio for Unitree G1 and H2-X.</strong></p>
+  <p>
+    <strong>🌎 English</strong> | <a href="README_zh.md">🇨🇳 简体中文</a>
+  </p>
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
     <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/Dependencies-0_(stdlib)-16A34A?style=flat-square" alt="Zero Dependencies">
     <img src="https://img.shields.io/badge/Robots-Unitree_G1_%7C_H2--X-0F172A?style=flat-square" alt="Unitree G1 and H2-X">
     <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
   </p>
   <p>
-    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_box_carrying_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_box_carrying.gif" width="82%" alt="Unitree G1 Autonomous Box Carrying"></a><br>
-    <sub>Click the animation to watch the full 1080p Unitree G1 box-carrying clip</sub>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_box_carrying_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_box_carrying.gif" width="48%" alt="Unitree G1 Autonomous Box Carrying"></a>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="48%" alt="Unitree G1 Sim2Real Disturbance Robustness"></a><br>
+    <sub>Click either animation to watch the full 1080p Unitree G1 box-carrying &amp; push-recovery hardware clips</sub>
   </p>
 </div>
 
-## What It Does
+## What's New in `v2.0.0`
 
-- **7-State Manipulation Flow**: Structured `approach` → `align` → `grasp` → `lift` → `carry` → `place` → `safe_abort` state transitions for humanoid logistics tasks.
-- **Workspace &amp; Payload Guard**: Validates box mass, dimensions, and dual-arm reachability before simulation or hardware trials on Unitree G1 and H2-X.
-- **Simulation Replay Evaluator**: Scores recorded trajectories for stability, joint-limit margin (`0.90x`), and safe-abort transitions.
+- **50 Hz Bimanual Physics Simulator (`box-carry-bench simulate`)**: Coupled inverted-pendulum ZMP torso-tilt dynamics, bimanual shoulder torque margins (`0.90x` soft cap), gripper friction-cone slip detection, and external horizontal push-impulse stress testing across the 6 active states (`approach` → `align` → `grasp` → `lift` → `carry` → `place`) with an unconditional `safe_abort` branch from any state.
+- **Local HTML5 Canvas Studio (`box-carry-bench serve`)**: Loopback-only (`127.0.0.1` / `::1`) browser UI with animated side-view humanoid + tote box playback, live torque/slip/tilt gauges, one-click `Push 160 N` test, seeded 20-episode sweeps, unconditional `SAFE ABORT (Space)` E-stop that cancels in-flight simulations, and 1-click Replay JSON &amp; MuJoCo MJCF downloads.
+- **Seeded Monte-Carlo Benchmarker (`box-carry-bench benchmark`)**: Deterministic domain-randomization sweeps over box mass, width, table height, carry distance, friction `&mu;`, and external push impulses with cause-by-cause safe-abort breakdown.
+- **MuJoCo 3.x MJCF Exporter (`box-carry-bench export-mjcf`)**: Generates standalone well-formed XML scenes (`pickup_table`, `dropoff_table`, dynamic `tote_box` with `<freejoint/>`, full-precision inertia tensor, friction, cameras, and pose sensors) — see [`examples/g1_box_carrying_scene.xml`](examples/g1_box_carrying_scene.xml). By default the robot `<include>` is commented out; pass `--robot-include /path/to/g1_29dof.xml` (from `unitree_mujoco`) to attach and auto-rebase the local robot model and `meshes/` directory.
+- **100% Backward Compatible (`evaluate`, `check-reach`)**: Every `v1.0` replay evaluator and workspace reachability guard remains unchanged and automatically validates `v2.0` simulated episodes.
 
-## ⚡ Quickstart
+## ⚡ 30-Second Quickstart
 
 ```bash
 pip install --no-deps git+https://github.com/guma-robots/unitree-box-carrying-bench.git
+
+# 1. Launch the interactive 50 Hz HTML5 Canvas Physics Studio on localhost
+box-carry-bench serve --port 8766 --open
+
+# 2. Run a 50 Hz Unitree G1 simulation and save a schema-valid replay log
+box-carry-bench simulate --robot g1_29dof --mass-kg 2.2 --push-n 45 --out-replay /tmp/g1_run.json --strict
+
+# 3. Run a seeded 30-episode Monte-Carlo domain-randomization sweep
+box-carry-bench benchmark --robot g1_29dof --episodes 30 --seed 42 --push-max-n 160
+
+# 4. Export a MuJoCo 3.x scene XML (optionally add --robot-include /path/to/unitree_mujoco/g1_29dof.xml)
+box-carry-bench export-mjcf --robot g1_29dof --mass-kg 2.2 --carry-distance-m 2.4 --out /tmp/g1_box_scene.xml
+
+# 5. Audit any replay log (including the one you just simulated above)
+box-carry-bench evaluate --replay /tmp/g1_run.json --strict
+```
+
+To run the bundled `examples/` fixtures directly, clone the repository first:
+
+```bash
+git clone https://github.com/guma-robots/unitree-box-carrying-bench.git && cd unitree-box-carrying-bench
 box-carry-bench check-reach --config examples/sample_box_task_config.json
 box-carry-bench evaluate --replay examples/synthetic_box_replay_v1.json --strict
 ```
 
-## 🏗️ Where It Fits in GUMA Unitree Toolkit
+## 🤖 Supported Humanoid Profiles
+
+| Profile | Robot | Safe Payload Cap | Shoulder Torque Cap (per arm) | Carry Speed | Reachable Workspace `(x, y, z)` m |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `g1_29dof` | Unitree G1 (29-DoF) | `3.0 kg` | `25.0 Nm` (`0.90x` soft limit) | `0.45 m/s` | `x:[0.18, 0.55]`, `y:[-0.32, 0.32]`, `z:[0.45, 1.15]` |
+| `h2x_31dof` | Unitree H2-X (31-DoF) | `5.0 kg` | `42.0 Nm` (`0.90x` soft limit) | `0.55 m/s` | `x:[0.20, 0.68]`, `y:[-0.40, 0.40]`, `z:[0.55, 1.45]` |
+
+## 📐 Architecture & Safety Guarantees
 
 <p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/arch_guma_unitree_stack.png" width="96%" alt="GUMA Unitree Full-Stack Architecture">
+  <img src="https://www.lllrobots.com/assets/github-media/arch_guma_unitree_stack.png" width="94%" alt="GUMA Unitree Full-Stack Architecture">
 </p>
 
-This package powers the `guma bench` command inside **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)**. For turnkey deployment on genuine Unitree robots, explore **[GUMA Robots Studio](https://www.lllrobots.com/en/studio.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-box-carrying-bench)**.
+- **Unconditional `SAFE_ABORT`**: Reverse/abort transitions (`BoxCarryFSM.abort()` and bodyless `POST /api/abort`) are never gated by simulation state or sensor NaNs and immediately signal active simulations to stop.
+- **Fail-Closed Guards**: Payload overload, grasp or held-trajectory workspace envelope violation, shoulder torque `> 0.90x`, negative friction-cone slip margin, or torso tilt `torso_grav_z > -0.50` immediately latch `SAFE_ABORT`.
+- **Loopback-Only Web Studio**: `BoxCarryStudioServer` maps `localhost` to numeric `127.0.0.1` (and supports explicit `::1`), enforces exact single `Host` / matching `Origin` checks (DNS-rebinding defense), validates strict ASCII URL-safe `X-GUMA-Bench-Token` headers on every `POST`, and applies bounded socket timeouts and worker limits.
+- **Offline Simulation Boundary**: This package runs pure-Python offline dynamics and does not actuate physical motors. Always verify policies in `unitree_mujoco` with a gantry harness and hardware E-stop before live robot trials.
 
 <details>
 <summary><strong>Development &amp; Local Tests</strong></summary>
 
 ```bash
-python3 -IB -m unittest discover -s tests -v
+python3 -IB -W error -m unittest discover -s tests -v
+box-carry-bench --version
 ```
 
-- Runs on Python 3.10+ standard library with no external runtime packages required.
-- Simulation replay checks do not actuate physical motors; always validate on `unitree_mujoco` with a gantry and hardware E-stop before live robot trials.
+- Pure Python 3.10+ standard library (`dependencies = []`).
+- Includes unit tests for the 7-state FSM, workspace/payload guards, 50 Hz physics simulator, Monte-Carlo benchmarker, MuJoCo MJCF XML well-formedness &amp; physics bounds, CLI commands, and live localhost HTTP E2E + browser JS syntax validation (`node --check`).
 
 </details>
 
 ## License
 
-Code and documentation are released under [Apache-2.0](LICENSE). Optional commercial deployment and hardware integration are available via **GUMA Robots** ([`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)).
+Released under [Apache-2.0](LICENSE).
+
+---
+
+Maintained by [GUMA Robots](https://www.lllrobots.com/).

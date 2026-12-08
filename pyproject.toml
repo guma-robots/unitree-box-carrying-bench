@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-box-carrying-bench"
-version = "1.0.0"
-description = "Zero-dependency 7-state humanoid box-carrying FSM scaffold, workspace/payload safety validator, and offline simulation replay evaluator."
+version = "2.0.0"
+description = "Zero-dependency 50 Hz humanoid box-carrying physics simulator, 7-state FSM, Monte-Carlo benchmarker, MuJoCo MJCF exporter, and local HTML5 Canvas Studio for Unitree G1 and H2-X."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
+dependencies = []
 authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
 
 [project.scripts]

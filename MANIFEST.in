@@ -1,0 +1,4 @@
+include README.md README_zh.md LICENSE NOTICE
+recursive-include examples *.json *.xml
+exclude COMMERCIAL_LICENSE.md
+prune docs
