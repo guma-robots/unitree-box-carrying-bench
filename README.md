@@ -1,52 +1,54 @@
-# Unitree Autonomous Box-Carrying 7-State Benchmark (`v1.0.0`)
+> **⭐ Part of the All-in-One [GUMA Unitree Toolkit (`guma-unitree-devkit`)](https://github.com/guma-robots/guma-unitree-devkit)** — install the complete Unitree engineering stack with one command, or try the **[Zero-Login 3D Sandbox](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=module_banner)**.
 
-This repository directly provides a **zero-dependency 7-state finite state machine (`approach -> align -> grasp -> lift -> carry -> place -> safe_abort`)**, a **kinematics workspace & payload safety envelope validator**, and an **offline simulation replay evaluator** for **Unitree G1 EDU (29-DOF) and H2-X (31-DOF)** logistics manipulation benchmarks in 2026. Maintained by **GUMA Robots** (Shanghai)—builders of **GUMA Robots Studio** and **GUMA Motion Studio**—this Apache-2.0 package ships **20 passing offline unit tests**, a CI `--strict` exit-code gate, and **100% synthetic replay fixtures** with **zero neural policy weights and zero proprietary closed-loop robot code**.
+<div align="center">
+  <h1>Unitree Box-Carrying Bench</h1>
+  <p><strong>7-state humanoid loco-manipulation workflow, workspace &amp; payload checks, and replay benchmark for Unitree G1 and H2-X.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/Robots-Unitree_G1_%7C_H2--X-0F172A?style=flat-square" alt="Unitree G1 and H2-X">
+    <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-guma--unitree--devkit-16A34A?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+  </p>
+  <p>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_box_carrying_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_box_carrying.gif" width="82%" alt="Unitree G1 Autonomous Box Carrying"></a><br>
+    <sub>Click the animation to watch the full 1080p Unitree G1 box-carrying clip</sub>
+  </p>
+</div>
 
-## 1. Architecture, Safety Gate & Scope Diagrams
+## What It Does
 
-![Autonomous Humanoid Box-Carrying 7-State Benchmark Pipeline](docs/arch_pipeline.svg)
+- **7-State Manipulation Flow**: Structured `approach` → `align` → `grasp` → `lift` → `carry` → `place` → `safe_abort` state transitions for humanoid logistics tasks.
+- **Workspace &amp; Payload Guard**: Validates box mass, dimensions, and dual-arm reachability before simulation or hardware trials on Unitree G1 and H2-X.
+- **Simulation Replay Evaluator**: Scores recorded trajectories for stability, joint-limit margin (`0.90x`), and safe-abort transitions.
 
-![Fail-Closed Safety and Pre-Flight Boundary](docs/safety_gate_flow.svg)
-
-![Open-Source Scope vs Commercial Studio Products](docs/opencore_scope.svg)
-
-## 2. Open-Source Benchmark (`Apache-2.0`) vs. Optional Commercial `GUMA Robots Studio`
-
-| Capability | Open-Source Repository (`Apache-2.0` — Commercial Use Permitted Under Apache-2.0) | Optional Commercial `GUMA Robots Studio` & Turnkey Delivery |
-| --- | --- | --- |
-| **7-State Task FSM Scaffold** | Included: deterministic state transitions with unconditional `safe_abort` from any state | Turnkey commercial deployment workflows & multi-robot fleet scheduling |
-| **Reachability & Payload Guard** | Included: offline `G1/H2-X` workspace box, payload mass cap & `0.90x` torque margin validation | Commercial semantic mapping, captured CAD/PDF alignment (`3.4 mm` residual in recorded demo) & 6 geofence tools |
-| **Offline Simulation Replay CLI** | Included: monotonic timestamp, tilt stability & full-cycle audit (`--strict` CI gate) | Live physical G1/H2 demonstrations at the Unitree Robotics Experience Center Shanghai |
-
-## 3. Quick Usage (Zero External Dependencies)
+## ⚡ Quickstart
 
 ```bash
-# 1. Run all 20 deterministic offline unit tests
-python3 -IB -m unittest discover -s tests -v
-
-# 2. Validate box payload mass, dimensions, and workspace reachability fail-closed
-PYTHONPATH=src python3 -B -m box_carrying_bench.cli check-reach --config examples/sample_box_task_config.json
-
-# 3. Audit the synthetic 7-state simulation replay log with --strict CI exit gating
-PYTHONPATH=src python3 -B -m box_carrying_bench.cli evaluate --replay examples/synthetic_box_replay_v1.json --strict
+pip install --no-deps git+https://github.com/guma-robots/unitree-box-carrying-bench.git
+box-carry-bench check-reach --config examples/sample_box_task_config.json
+box-carry-bench evaluate --replay examples/synthetic_box_replay_v1.json --strict
 ```
 
-## 4. Honest Engineering Boundaries
+## 🏗️ Where It Fits in GUMA Unitree Toolkit
 
-- **Offline Synthetic Replay Evaluation Only**: This benchmark validates state transitions, kinematic reachability bounds, and synthetic replay telemetry offline. It ships zero trained manipulation weights and never commands physical actuators.
+<p align="center">
+  <img src="https://www.lllrobots.com/assets/github-media/arch_guma_unitree_stack.png" width="96%" alt="GUMA Unitree Full-Stack Architecture">
+</p>
 
-- **Physical Deployment Prerequisite**: Real-robot box-carrying trials on **Unitree G1 EDU** or **H2 EDU** remain `PENDING` until verified in `unitree_mujoco`, under a load-rated overhead gantry, with a wired hardware emergency stop.
+This package powers the `guma bench` command inside **[GUMA Unitree Toolkit](https://github.com/guma-robots/guma-unitree-devkit)**. For turnkey deployment on genuine Unitree robots, explore **[GUMA Robots Studio](https://www.lllrobots.com/en/studio.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-box-carrying-bench)**.
 
-## 5. Live Shanghai Experience Center, Unitree Complete-Robot Delivery & Direct Desk
+<details>
+<summary><strong>Development &amp; Local Tests</strong></summary>
 
-- **Unitree Robotics Experience Center Shanghai**: Book an on-site visit or 15-minute live video walkthrough of physical Unitree G1, H2, Go2, and As2 hardware at **1F, Bldg 3, Zone B, Lane 188 Yizhou Rd, Shanghai**: <https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-box-carrying-bench>
+```bash
+python3 -IB -m unittest discover -s tests -v
+```
 
-- **Zero-Login 25,645-Point 3D Virtual Sandbox**: <https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=unitree-box-carrying-bench>
+- Runs on Python 3.10+ standard library with no external runtime packages required.
+- Simulation replay checks do not actuate physical motors; always validate on `unitree_mujoco` with a gantry and hardware E-stop before live robot trials.
 
-- **Written Quote Within 1 Business Day (EXW / FOB / DDP)**: <https://www.lllrobots.com/en/contact.html?source=g1-edu&utm_source=github&utm_medium=readme&utm_campaign=unitree-box-carrying-bench#rfq-form>
+</details>
 
-- **Overseas WhatsApp Business Desk**: [+86 199 0379 9558](https://wa.me/8619903799558?text=Hi%20GUMA%20Robots%2C%20I%20found%20unitree-box-carrying-bench%20on%20GitHub%20and%20would%20like%20a%20Unitree%20G1%2FH2%20quote%20and%20live%20demo.) · **Direct Hotline**: `+86 400-160-6010`
+## License
 
-## 6. License
-
-All source code, FSM scaffolding, kinematics checks, synthetic fixtures, documentation, tests, and original SVG diagrams (`docs/*.svg`) in this repository are licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Optional commercial software and complete-robot supply terms are described separately in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Code and documentation are released under [Apache-2.0](LICENSE). Optional commercial deployment and hardware integration are available via **GUMA Robots** ([`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)).
