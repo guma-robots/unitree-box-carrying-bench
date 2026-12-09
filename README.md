@@ -18,6 +18,12 @@
     <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="48%" alt="Unitree G1 Sim2Real Disturbance Robustness"></a><br>
     <sub>Click either animation to watch the full 1080p Unitree G1 box-carrying &amp; push-recovery hardware clips</sub>
   </p>
+  <p>
+    <strong>Autonomous Box Carrying &amp; Showroom Navigation Overview (1080p, 34.0 s):</strong>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_autonomous_box_carrying_en_1080p.mp4">Watch Real-Hardware PoC Film (MP4)</a>
+    &mdash; Unitree G1 (29-DoF) + 6-joint DexHand bimanual pickup/carry with <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> semantic map.<br>
+    <sub><em>Maturity Boundary: Scene PoC R&amp;D Validation (&gt;90% success rate in controlled test environments).</em></sub>
+  </p>
 </div>
 
 ## What's New in `v2.0.0`

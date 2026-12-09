@@ -18,6 +18,12 @@
     <a href="https://www.lllrobots.com/assets/github-media/vid_g1_sim2real_robustness_1080p.mp4"><img src="https://www.lllrobots.com/assets/github-media/gif_g1_sim2real_robustness.gif" width="48%" alt="Unitree G1 Sim2Real 抗干扰演示"></a><br>
     <sub>点击动图可观看 1080p 宇树 G1 真机搬箱与外力推搡恢复视频</sub>
   </p>
+  <p>
+    <strong>自主搬箱与展厅导航真机实拍总览（1080P · 34.0 秒 · 纯英文技术标注）：</strong>
+    <a href="https://www.lllrobots.com/assets/github-media/vid_g1_autonomous_box_carrying_en_1080p.mp4">观看 1080P 真机 PoC 实拍（MP4）</a>
+    &mdash; Unitree G1（29-DoF）+ 6 自由度 DexHand 双臂搬箱与 <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 三维语义地图联动。<br>
+    <sub><em>技术边界说明：双臂自主搬箱当前处于场景 PoC 研发验证阶段（受控测试环境成功率 &gt;90%）。</em></sub>
+  </p>
 </div>
 
 ## `v2.0.0` 新增能力
