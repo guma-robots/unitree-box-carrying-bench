@@ -6,8 +6,8 @@ All source code, 7-state FSM scaffolding, kinematics reachability checks, offlin
 
 Separately from this Apache-2.0 benchmark repository, **GUMA Robots** (Shanghai) offers commercial software products, live Shanghai Experience Center demonstrations, and turnkey Unitree complete-robot supply under approved written terms:
 
-- **GUMA Robots Studio** (`Pro` / `Enterprise`): Commercial multi-robot fleet orchestration, multi-session semantic mapping, captured CAD/PDF floorplan alignment (`3.4 mm` residual in recorded console demo), and 6 electronic geofence tools shown in recorded demos.
-- **GUMA Motion Studio** (`Pro` / `Enterprise`): Commercial 7-mode performance console backed by **140,966 indexed library entries (with 140,946 simulation-screened in our multi-speed workflow)** (`0.8x / 1.0x / 1.25x`; physical floor rehearsal mandatory prior to live stage events).
+- **Robots Studio** (`Pro` / `Enterprise`): Commercial multi-robot fleet orchestration, multi-session semantic mapping, captured CAD/PDF floorplan alignment (`3.4 mm` residual in recorded console demo), and 6 electronic geofence tools shown in recorded demos.
+- **Motion Studio** (`Pro` / `Enterprise`): Commercial 7-mode performance console backed by **140,966 indexed library entries (with 140,946 simulation-screened in our multi-speed workflow)** (`0.8x / 1.0x / 1.25x`; physical floor rehearsal mandatory prior to live stage events).
 - **Unitree Complete-Robot Orders**: Qualified complete-robot orders (`Unitree G1 EDU`, `H2`, `R1`, `Go2 EDU`, `As2 EDU`, `B2`) include written EXW/FOB/DDP quotes within 1 business day and optional complimentary Pro single-robot entitlements subject to approved written order terms.
 
 ## Contact

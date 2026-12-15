@@ -21,7 +21,7 @@
   <p>
     <strong>Autonomous Box Carrying &amp; Showroom Navigation Overview (1080p, 34.0 s):</strong>
     <a href="https://www.lllrobots.com/assets/github-media/vid_g1_autonomous_box_carrying_en_1080p.mp4">Watch Real-Hardware PoC Film (MP4)</a>
-    &mdash; Unitree G1 (29-DoF) + 6-joint DexHand bimanual pickup/carry with <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> semantic map.<br>
+    &mdash; Unitree G1 (29-DoF) + 6-joint DexHand bimanual pickup/carry with <a href="https://github.com/guma-robots/guma-robots-studio"><code>Robots Studio</code></a> <code>L0–L6</code> semantic map.<br>
     <sub><em>Maturity Boundary: Scene PoC R&amp;D Validation (&gt;90% success rate in controlled test environments).</em></sub>
   </p>
 </div>
