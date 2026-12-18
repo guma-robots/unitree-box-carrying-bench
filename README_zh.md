@@ -34,7 +34,7 @@
 > - **Direct Engineering Contact**: Hotline `400-160-6010` · Email `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · Pre-Owned 48-Pt Desk `hello@info.robotandpet.com` (`400-110-1606`)
 >
 > ### 企业级开发交付：人形机器人搬运、分拣与全身操作定制开发
-> 承接工厂搬运工位、物流分拣与全身协调操作二次开发，基于 `50 Hz` 物理约束验证与真机实拍闭环评测迁移（`H1-2 / H2 / H2-X` 仅用于科研/工业验证与静态展示，不做商演跳舞；按工况书面报价）。
+> 承接工厂搬运工位、物流分拣与全身协调操作二次开发，基于 `50 Hz` 物理约束验证与真机实拍实测迁移（`H1-2 / H2 / H2-X` 仅用于科研/工业验证与静态展示，不做商演跳舞；按工况书面报价）。
 > - **开发对接与上海展厅入口**: [搬运与自主导航开发页面 (ZH)](https://www.lllrobots.com/studio.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench) · [真实项目案例墙 (ZH)](https://www.lllrobots.com/cases.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench) · [预约上海真机展厅看搬箱实测](https://www.lllrobots.com/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench) · [获取开发定制报价](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench)
 > - **官方商务与技术支持**：上海鼓马机器人 `400-160-6010` / `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · 机复宝二手验机 `400-110-1606`
 <!-- R51_ENTERPRISE_DEV_DELIVERY:END -->
