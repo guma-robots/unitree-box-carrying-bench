@@ -26,6 +26,18 @@
   </p>
 </div>
 
+
+<!-- R51_ENTERPRISE_DEV_DELIVERY:START -->
+> ### Enterprise Delivery: Humanoid Box Carrying, Sorting & Whole-Body Manipulation
+> Turnkey sim-to-real manipulation delivery for logistics benches, pick-and-place cells, and industrial pilot lines using Unitree `G1 / R1` (`H1-2 / H2 / H2-X` strictly for research/industrial validation & static display, no stage dance; `custom_quote_only`).
+> - **Engineering & Showroom Links**: [Manipulation & Navigation Stack (EN)](https://www.lllrobots.com/en/studio.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-box-carrying-bench) · [DAQ & Manipulation Cases (EN)](https://www.lllrobots.com/en/cases.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-box-carrying-bench) · [Book Shanghai Showroom Live Demo](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-box-carrying-bench) · [Custom Dev Quote](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-box-carrying-bench)
+> - **Direct Engineering Contact**: Hotline `400-160-6010` · Email `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · Pre-Owned 48-Pt Desk `hello@info.robotandpet.com` (`400-110-1606`)
+>
+> ### 企业级开发交付：人形机器人搬运、分拣与全身操作定制开发
+> 承接工厂搬运工位、物流分拣与全身协调操作二次开发，基于 `50 Hz` 物理约束验证与真机实拍闭环评测迁移（`H1-2 / H2 / H2-X` 仅用于科研/工业验证与静态展示，不做商演跳舞；按工况书面报价）。
+> - **开发对接与上海展厅入口**: [搬运与自主导航开发页面 (ZH)](https://www.lllrobots.com/studio.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench) · [真实项目案例墙 (ZH)](https://www.lllrobots.com/cases.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench) · [预约上海真机展厅看搬箱实测](https://www.lllrobots.com/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench) · [获取开发定制报价](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-box-carrying-bench)
+> - **官方商务与技术支持**：上海鼓马机器人 `400-160-6010` / `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · 机复宝二手验机 `400-110-1606`
+<!-- R51_ENTERPRISE_DEV_DELIVERY:END -->
 ## `v2.0.0` 新增能力
 
 - **50 Hz 双臂搬箱物理仿真器（`box-carry-bench simulate`）**：内置倒立摆 ZMP 躯干倾角动力学、双臂肩关节力矩安全裕度（`0.90x` 软上限）、夹爪摩擦锥防打滑校验，以及外力水平推搡冲击测试，完整驱动 6 个主流程状态（`approach` → `align` → `grasp` → `lift` → `carry` → `place`），并支持从任意状态无条件切入 `safe_abort`。
